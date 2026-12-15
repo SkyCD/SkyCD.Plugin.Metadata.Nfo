@@ -48,7 +48,7 @@ internal static partial class SceneNfoParser
 
             if (sectionPriority > 0 && (line.Length > 0 || lines.Count > 0))
             {
-                lines.Add(line);
+                lines.Add(ContinuationUnderline().Replace(line, ""));
             }
         }
 
@@ -98,6 +98,9 @@ internal static partial class SceneNfoParser
     [GeneratedRegex(@"[-=*_─━═]{3,}")]
     private static partial Regex HorizontalRule();
 
-    [GeneratedRegex(@"^(?<name>description|synopsis|story|game notes|program notes|about the game|about the program|release notes|release info(?:rmation)?|installation(?: notes| instructions)?|install(?: notes| instructions)?|system requirements|requirements|group news|greet(?:ings|z|s)|credits|contact)(?:\s*[:\-]\s*(?<body>.*))?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^~{3,}(?:\s+|$)")]
+    private static partial Regex ContinuationUnderline();
+
+    [GeneratedRegex(@"^(?<name>description|synopsis|story|game notes|program notes|about the game|about the program|release notes|release info(?:rmation)?|installation(?: notes| instructions)?|install(?: notes| instructions)?|system requirements|requirements|group news|greet(?:ings|z|s)|credits|contact)(?:\s*[:\-║│]\s*(?<body>.*))?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex SectionHeading();
 }
