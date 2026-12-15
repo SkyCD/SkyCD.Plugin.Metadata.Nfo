@@ -11,4 +11,7 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
     <ProjectReference Include="../../src/SkyCD.Plugin.Metadata.Nfo/SkyCD.Plugin.Metadata.Nfo.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="Fixtures/*.nfo;Fixtures/*.NFO" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

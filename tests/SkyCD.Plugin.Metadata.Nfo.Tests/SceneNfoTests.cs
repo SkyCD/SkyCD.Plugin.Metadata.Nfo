@@ -10,20 +10,8 @@ public sealed class SceneNfoTests
     [Fact]
     public async Task GatherReadsCp437SceneFileAndStopsAtInstallNotes()
     {
-        const string text = """
-            ╔════════════════════════════════╗
-            ║        ReleAse NoTeS           ║
-            ╟────────────────────────────────╢
-            ║ Explore the café and town.     ║
-            ║                                ║
-            ║ Solve a mystery.               ║
-            ║ Install Notes:                  ║
-            ║ This section is separate.       ║
-            ╚════════════════════════════════╝
-            """;
-        var encoding = CodePagesEncodingProvider.Instance.GetEncoding(437)!;
-        using var stream = new MemoryStream(encoding.GetBytes(text));
-        using var input = new MetadataGatheringInput(stream) { FileName = "GAME.NFO" };
+        using var stream = File.OpenRead(Fixture("BOXED-RELEASE.NFO"));
+        using var input = new MetadataGatheringInput(stream) { FileName = "BOXED-RELEASE.NFO" };
         var plugin = new NfoMetadataPlugin();
         var properties = new Dictionary<string, object>();
 
@@ -41,16 +29,7 @@ public sealed class SceneNfoTests
         try
         {
             var path = Path.Combine(directory.FullName, "game.zip");
-            await File.WriteAllTextAsync(Path.Combine(directory.FullName, "game.NFO"), """
-                Release Notes:
-                General information about the release.
-
-                ╓────[ Description ]────╖
-                A puzzle game in the city.
-
-                Installation Notes:
-                Separate section.
-                """);
+            File.Copy(Fixture("decorated-description.nfo"), Path.Combine(directory.FullName, "game.NFO"));
             using var input = new MetadataGatheringInput(path) { MimeType = "application/zip" };
             var plugin = new NfoMetadataPlugin();
             var properties = new Dictionary<string, object>();
@@ -67,9 +46,22 @@ public sealed class SceneNfoTests
         }
     }
 
+    [Fact]
+    public async Task GatherSkipsInstallOnlyFixture()
+    {
+        using var stream = File.OpenRead(Fixture("install-only.nfo"));
+        using var input = new MetadataGatheringInput(stream) { FileName = "install-only.nfo" };
+        var plugin = new NfoMetadataPlugin();
+        var properties = new Dictionary<string, object>();
+
+        var result = await plugin.GatherAsync(MetadataTarget.Text("install-only.nfo"), properties, input, CancellationToken.None);
+
+        Assert.True(result.Skipped);
+        Assert.Empty(properties);
+    }
+
     [Theory]
     [InlineData("Some ASCII art\nGreetz:\nGreetings to everyone.")]
-    [InlineData("Release Information\nVersion: 1.0\nInstall Notes:\nRead the manual.")]
     [InlineData("Release Notes:\n\0\u0001\u0002This is not a text document.")]
     [InlineData("<movie><plot>Broken XML</plot>\nDescription: This should not fall through.")]
     public async Task GatherSkipsUnsupportedContent(string content)
@@ -84,4 +76,5 @@ public sealed class SceneNfoTests
         Assert.True(result.Skipped);
         Assert.Empty(properties);
     }
+    private static string Fixture(string name) => Path.Combine(AppContext.BaseDirectory, "Fixtures", name);
 }
