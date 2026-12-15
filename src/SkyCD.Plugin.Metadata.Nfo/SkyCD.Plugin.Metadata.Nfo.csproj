@@ -4,10 +4,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>SkyCD</Authors>
     <AssemblyTitle>NFO Sidecar Metadata</AssemblyTitle>
-    <Description>Reads video database IDs from XML NFO sidecars.</Description>
+    <Description>Reads descriptions and video database IDs from XML NFO sidecars.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/SkyCD/SkyCD.Plugin.Metadata.Nfo</PackageProjectUrl>
     <RepositoryUrl>https://github.com/SkyCD/SkyCD.Plugin.Metadata.Nfo</RepositoryUrl>
