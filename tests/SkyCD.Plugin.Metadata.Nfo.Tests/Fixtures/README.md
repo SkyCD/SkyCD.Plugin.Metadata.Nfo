@@ -8,9 +8,12 @@ These files use original test prose in layouts adapted from the sample collectio
 
 ## Original scene files
 
-`OriginalSceneNfoTests` reads the original bytes from the [Defacto2 archive](https://defacto2.net/f/a11dc).
-Extract the archive locally and point the test at the directory containing the `905` and `RAZOR` folders.
+CI also tests the original `FATALW.NFO` and `KHALAAN.NFO` from the
+[Defacto2 archive mirror](https://github.com/Defacto2/websites/tree/442233ba13170251490ee54b8e951386675539be/defacto2-2010/groups/pe).
+The tests fetch the files from the pinned revision and verify their SHA-256 digests.
+
+To run these network-backed tests from any checkout:
 
 ```sh
-SKYCD_SCENE_NFO_CORPUS=/path/to/extracted/corpus dotnet test SkyCD.slnx --filter FullyQualifiedName~OriginalSceneNfoTests
+SKYCD_VERIFY_ORIGINAL_NFOS=1 dotnet test SkyCD.slnx --filter FullyQualifiedName~OriginalSceneNfoTests
 ```
