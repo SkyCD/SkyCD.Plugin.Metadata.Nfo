@@ -11,8 +11,7 @@ public sealed class NfoMetadataPlugin : IMetadataGatherer
     public bool IsOptIn => false;
 
     public bool IsSupported(MetadataGatheringInput input) =>
-        input.MimeType?.StartsWith("video/", StringComparison.OrdinalIgnoreCase) == true &&
-        input.Path is { } path && Path.IsPathFullyQualified(path) && !Path.GetExtension(path).Equals(".nfo", StringComparison.OrdinalIgnoreCase);
+        IsNfo(input.FileName) || FindSidecar(input.Path) is not null;
 
     public Task<MetadataGatheringResult> GatherAsync(MetadataTarget target, IDictionary<string, object> properties,
         CancellationToken cancellationToken) =>
@@ -22,24 +21,55 @@ public sealed class NfoMetadataPlugin : IMetadataGatherer
         MetadataGatheringInput input, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (!IsSupported(input) || input.Path is not { } path)
-        {
-            return Task.FromResult(MetadataGatheringResult.Skip(SourceId));
-        }
-
-        var sidecar = Path.ChangeExtension(path, ".nfo");
-        if (!File.Exists(sidecar))
-        {
-            sidecar = path + ".nfo";
-        }
-
         var metadata = new Dictionary<string, object>(StringComparer.Ordinal);
-        NfoSidecarReader.Read(sidecar, metadata, cancellationToken);
+        try
+        {
+            if (IsNfo(input.FileName))
+            {
+                NfoParser.Read(input.Stream, metadata, cancellationToken);
+            }
+            else if (FindSidecar(input.Path) is { } sidecar)
+            {
+                using var source = File.OpenRead(sidecar);
+                NfoParser.Read(source, metadata, cancellationToken);
+            }
+        }
+        catch (IOException)
+        {
+        }
+        catch (UnauthorizedAccessException)
+        {
+        }
+        catch (MetadataInputStreamUnavailableException)
+        {
+        }
+
         foreach (var (key, value) in metadata)
         {
             properties[key] = value;
         }
 
         return Task.FromResult(metadata.Count == 0 ? MetadataGatheringResult.Skip(SourceId) : MetadataGatheringResult.Success(SourceId));
+    }
+
+    private static bool IsNfo(string? path) =>
+        string.Equals(Path.GetExtension(path), ".nfo", StringComparison.OrdinalIgnoreCase);
+
+    private static string? FindSidecar(string? path)
+    {
+        if (path is null || !Path.IsPathFullyQualified(path) || IsNfo(path)) return null;
+
+        var sidecar = Path.ChangeExtension(path, ".nfo");
+        if (File.Exists(sidecar)) return sidecar;
+
+        var appended = path + ".nfo";
+        if (File.Exists(appended)) return appended;
+
+        // DOS release archives commonly use uppercase extensions on case-sensitive file systems.
+        sidecar = Path.ChangeExtension(path, ".NFO");
+        if (File.Exists(sidecar)) return sidecar;
+
+        appended = path + ".NFO";
+        return File.Exists(appended) ? appended : null;
     }
 }
