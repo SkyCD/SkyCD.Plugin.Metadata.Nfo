@@ -5,15 +5,7 @@ These files use original test prose in layouts adapted from the sample collectio
 - `BOXED-RELEASE.NFO` uses the decorated release notes layout from `905/ANTHEM.NFO`, with DOS code page 437, CRLF line endings and a DOS end-of-file marker.
 - `decorated-description.nfo` uses a bracketed section heading like `905/DREAD.NFO`, with a UTF-8 byte order mark.
 - `install-only.nfo` uses the release information and install notes layout from `905/TITAN.NFO`.
+- `moon-harbor.nfo` follows the title block, `Game Notes-` heading, hardware fields and wrapped notes in [FATALW.NFO](https://github.com/Defacto2/websites/blob/442233ba13170251490ee54b8e951386675539be/defacto2-2010/groups/pe/FATALW.NFO).
+- `glass-citadel.nfo` follows the layout in [KHALAAN.NFO](https://github.com/Defacto2/websites/blob/442233ba13170251490ee54b8e951386675539be/defacto2-2010/groups/pe/KHALAAN.NFO), including the indented inline installation heading following the game notes.
 
-## Original scene files
-
-CI also tests the original `FATALW.NFO` and `KHALAAN.NFO` from the
-[Defacto2 archive mirror](https://github.com/Defacto2/websites/tree/442233ba13170251490ee54b8e951386675539be/defacto2-2010/groups/pe).
-The tests fetch the files from the pinned revision and verify their SHA-256 digests.
-
-To run these network-backed tests from any checkout:
-
-```sh
-SKYCD_VERIFY_ORIGINAL_NFOS=1 dotnet test SkyCD.slnx --filter FullyQualifiedName~OriginalSceneNfoTests
-```
+The latter two fixtures use ASCII with LF line endings, matching their archived examples. All files are shipped with the test project so the suite runs offline.
