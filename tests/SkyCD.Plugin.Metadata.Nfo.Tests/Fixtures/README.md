@@ -8,4 +8,4 @@ These files use original test prose in layouts adapted from the sample collectio
 - `moon-harbor.nfo` follows the title block, `Game Notes-` heading, hardware fields and wrapped notes in [FATALW.NFO](https://github.com/Defacto2/websites/blob/442233ba13170251490ee54b8e951386675539be/defacto2-2010/groups/pe/FATALW.NFO).
 - `glass-citadel.nfo` follows the layout in [KHALAAN.NFO](https://github.com/Defacto2/websites/blob/442233ba13170251490ee54b8e951386675539be/defacto2-2010/groups/pe/KHALAAN.NFO), including the indented inline installation heading following the game notes.
 
-The latter two fixtures use ASCII with LF line endings, matching their archived examples. All files are shipped with the test project so the suite runs offline.
+The latter two fixtures have original 7-bit ASCII-art group banners and use LF line endings. All files are shipped with the test project so the suite runs offline.
