@@ -5,14 +5,14 @@ using SkyCD.SDK.Properties;
 
 namespace SkyCD.Plugin.Metadata.Nfo.Parsing;
 
-internal static class NfoSidecarReader
+internal static class KodiNfoParser
 {
-    internal static void Read(string sidecar, IDictionary<string, object> properties, CancellationToken cancellationToken)
+    internal static void Read(Stream source, IDictionary<string, object> properties, CancellationToken cancellationToken)
     {
         try
         {
             var ids = new Dictionary<string, int?>(StringComparer.Ordinal);
-            using var reader = XmlReader.Create(sidecar, new XmlReaderSettings
+            using var reader = XmlReader.Create(source, new XmlReaderSettings
             {
                 DtdProcessing = DtdProcessing.Prohibit,
                 MaxCharactersInDocument = 128 * 1024
@@ -50,13 +50,6 @@ internal static class NfoSidecarReader
             }
         }
         catch (XmlException)
-        {
-            // Many .nfo files contain plain text instead of XML metadata.
-        }
-        catch (IOException)
-        {
-        }
-        catch (UnauthorizedAccessException)
         {
         }
     }
