@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Version>0.1.0</Version>
+    <Authors>SkyCD</Authors>
+    <AssemblyTitle>NFO Sidecar Metadata</AssemblyTitle>
+    <Description>Reads video database IDs from XML NFO sidecars.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/SkyCD/SkyCD.Plugin.Metadata.Nfo</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SkyCD/SkyCD.Plugin.Metadata.Nfo</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkyCD.SDK" Version="[$(SkyCdSdkVersion)]" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

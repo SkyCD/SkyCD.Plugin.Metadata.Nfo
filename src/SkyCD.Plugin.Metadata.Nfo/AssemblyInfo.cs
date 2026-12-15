@@ -1,0 +1,4 @@
+using SkyCD.SDK.Attributes;
+
+[assembly: PluginId("SkyCD.Plugin.Metadata.Nfo")]
+[assembly: MinHostVersion("3.0.3")]

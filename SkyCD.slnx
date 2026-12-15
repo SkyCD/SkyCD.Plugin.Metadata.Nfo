@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SkyCD.Plugin.Metadata.Nfo/SkyCD.Plugin.Metadata.Nfo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkyCD.Plugin.Metadata.Nfo.Tests/SkyCD.Plugin.Metadata.Nfo.Tests.csproj" />
+  </Folder>
+</Solution>
