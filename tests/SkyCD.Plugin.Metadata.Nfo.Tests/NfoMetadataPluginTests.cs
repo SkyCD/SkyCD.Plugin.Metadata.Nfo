@@ -1,4 +1,5 @@
 using SkyCD.SDK.Capabilities.Media;
+using SkyCD.SDK.Properties;
 using Xunit;
 
 namespace SkyCD.Plugin.Metadata.Nfo.Tests;
@@ -39,4 +40,32 @@ public sealed class NfoMetadataPluginTests
         }
     }
 
+    [Theory]
+    [InlineData("<movie><outline>Short summary</outline><plot>  Full &amp; detailed plot  </plot></movie>", "Full & detailed plot")]
+    [InlineData("<episodedetails><plot><![CDATA[Episode description]]></plot></episodedetails>", "Episode description")]
+    [InlineData("<movie><plot> </plot><outline>Short summary</outline></movie>", "Short summary")]
+    [InlineData("<movie><plot> </plot></movie>", null)]
+    [InlineData("<movie><plot>Incomplete sidecar</plot>", null)]
+    public async Task GatherReadsDescriptionWithoutIds(string xml, string? expectedDescription)
+    {
+        var directory = Directory.CreateTempSubdirectory("skycd-nfo-");
+        try
+        {
+            var path = Path.Combine(directory.FullName, "movie.mkv");
+            await File.WriteAllBytesAsync(path, []);
+            await File.WriteAllTextAsync(Path.ChangeExtension(path, ".nfo"), xml);
+            using var input = new MetadataGatheringInput(path) { MimeType = "video/x-matroska" };
+            var plugin = new NfoMetadataPlugin();
+            var properties = new Dictionary<string, object>();
+
+            var result = await plugin.GatherAsync(MetadataTarget.FilePath(path), properties, input, CancellationToken.None);
+
+            Assert.Equal(expectedDescription is null, result.Skipped);
+            Assert.Equal(expectedDescription, properties.GetValueOrDefault(KnownPropertyKeys.Description));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
 }

@@ -33,13 +33,13 @@ public sealed class NfoMetadataPlugin : IMetadataGatherer
             sidecar = path + ".nfo";
         }
 
-        var ids = new Dictionary<string, object>(StringComparer.Ordinal);
-        NfoSidecarReader.Read(sidecar, ids, cancellationToken);
-        foreach (var (key, value) in ids)
+        var metadata = new Dictionary<string, object>(StringComparer.Ordinal);
+        NfoSidecarReader.Read(sidecar, metadata, cancellationToken);
+        foreach (var (key, value) in metadata)
         {
             properties[key] = value;
         }
 
-        return Task.FromResult(ids.Count == 0 ? MetadataGatheringResult.Skip(SourceId) : MetadataGatheringResult.Success(SourceId));
+        return Task.FromResult(metadata.Count == 0 ? MetadataGatheringResult.Skip(SourceId) : MetadataGatheringResult.Success(SourceId));
     }
 }
