@@ -86,4 +86,4 @@ usable sidecar it reports nothing and leaves the entry as it was.
   restore requires access to the SkyCD GitHub Packages feed.
 - Build and test: `dotnet build SkyCD.slnx -c Release` and `dotnet test SkyCD.slnx -c Release --no-build`.
 
-Licensed under the terms in [LICENSE](LICENSE).
+Licensed under the BSD 2-Clause license; see [LICENSE](LICENSE).
