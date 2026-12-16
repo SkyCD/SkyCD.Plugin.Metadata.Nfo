@@ -8,7 +8,7 @@
     <Authors>SkyCD</Authors>
     <AssemblyTitle>NFO Sidecar Metadata</AssemblyTitle>
     <Description>Reads descriptions from scene and Kodi NFO files, plus video database IDs from Kodi XML.</Description>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/SkyCD/SkyCD.Plugin.Metadata.Nfo</PackageProjectUrl>
     <RepositoryUrl>https://github.com/SkyCD/SkyCD.Plugin.Metadata.Nfo</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
