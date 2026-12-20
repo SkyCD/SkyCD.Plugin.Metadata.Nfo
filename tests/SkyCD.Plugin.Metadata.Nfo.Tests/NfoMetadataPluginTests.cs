@@ -27,7 +27,7 @@ public sealed class NfoMetadataPluginTests
             var plugin = new NfoMetadataPlugin();
             var properties = new Dictionary<string, object>();
 
-            var result = await plugin.GatherAsync(MetadataTarget.FilePath(path), properties, input, CancellationToken.None);
+            var result = await plugin.GatherAsync(input, properties, CancellationToken.None);
 
             Assert.False(result.Skipped);
             Assert.Equal("665202", properties["ImdbId"]);
@@ -58,7 +58,7 @@ public sealed class NfoMetadataPluginTests
             var plugin = new NfoMetadataPlugin();
             var properties = new Dictionary<string, object>();
 
-            var result = await plugin.GatherAsync(MetadataTarget.FilePath(path), properties, input, CancellationToken.None);
+            var result = await plugin.GatherAsync(input, properties, CancellationToken.None);
 
             Assert.Equal(expectedDescription is null, result.Skipped);
             Assert.Equal(expectedDescription, properties.GetValueOrDefault(KnownPropertyKeys.Description));

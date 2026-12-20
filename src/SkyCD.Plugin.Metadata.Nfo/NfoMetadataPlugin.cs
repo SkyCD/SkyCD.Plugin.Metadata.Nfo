@@ -1,5 +1,6 @@
 using SkyCD.Plugin.Metadata.Nfo.Parsing;
 using SkyCD.SDK.Capabilities.Media;
+using SkyCD.SDK.Capabilities.Media.Exceptions;
 
 namespace SkyCD.Plugin.Metadata.Nfo;
 
@@ -13,12 +14,8 @@ public sealed class NfoMetadataPlugin : IMetadataGatherer
     public bool IsSupported(MetadataGatheringInput input) =>
         IsNfo(input.FileName) || FindSidecar(input.Path) is not null;
 
-    public Task<MetadataGatheringResult> GatherAsync(MetadataTarget target, IDictionary<string, object> properties,
-        CancellationToken cancellationToken) =>
-        Task.FromResult(MetadataGatheringResult.Skip(SourceId));
-
-    public Task<MetadataGatheringResult> GatherAsync(MetadataTarget target, IDictionary<string, object> properties,
-        MetadataGatheringInput input, CancellationToken cancellationToken)
+    public Task<MetadataGatheringResult> GatherAsync(MetadataGatheringInput input, IDictionary<string, object> properties,
+        CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var metadata = new Dictionary<string, object>(StringComparer.Ordinal);

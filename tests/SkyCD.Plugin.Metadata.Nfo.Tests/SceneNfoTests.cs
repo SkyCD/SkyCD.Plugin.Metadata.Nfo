@@ -16,7 +16,7 @@ public sealed class SceneNfoTests
         var properties = new Dictionary<string, object>();
 
         Assert.True(plugin.IsSupported(input));
-        var result = await plugin.GatherAsync(MetadataTarget.Text("GAME.NFO"), properties, input, CancellationToken.None);
+        var result = await plugin.GatherAsync(input, properties, CancellationToken.None);
 
         Assert.False(result.Skipped);
         Assert.Equal("Explore the café and town.\n\nSolve a mystery.", properties[KnownPropertyKeys.Description]);
@@ -35,7 +35,7 @@ public sealed class SceneNfoTests
             var properties = new Dictionary<string, object>();
 
             Assert.True(plugin.IsSupported(input));
-            var result = await plugin.GatherAsync(MetadataTarget.FilePath(path), properties, input, CancellationToken.None);
+            var result = await plugin.GatherAsync(input, properties, CancellationToken.None);
 
             Assert.False(result.Skipped);
             Assert.Equal("A puzzle game in the city.", properties[KnownPropertyKeys.Description]);
@@ -54,7 +54,7 @@ public sealed class SceneNfoTests
         var plugin = new NfoMetadataPlugin();
         var properties = new Dictionary<string, object>();
 
-        var result = await plugin.GatherAsync(MetadataTarget.Text("install-only.nfo"), properties, input, CancellationToken.None);
+        var result = await plugin.GatherAsync(input, properties, CancellationToken.None);
 
         Assert.True(result.Skipped);
         Assert.Empty(properties);
@@ -71,7 +71,7 @@ public sealed class SceneNfoTests
         var plugin = new NfoMetadataPlugin();
         var properties = new Dictionary<string, object>();
 
-        var result = await plugin.GatherAsync(MetadataTarget.Text("READTHIS.NFO"), properties, input, CancellationToken.None);
+        var result = await plugin.GatherAsync(input, properties, CancellationToken.None);
 
         Assert.True(result.Skipped);
         Assert.Empty(properties);

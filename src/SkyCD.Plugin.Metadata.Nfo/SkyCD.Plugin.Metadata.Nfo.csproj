@@ -4,7 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <Version>0.1.2</Version>
+    <Version>0.1.3</Version>
     <Authors>SkyCD</Authors>
     <AssemblyTitle>NFO Sidecar Metadata</AssemblyTitle>
     <Description>Reads descriptions from scene and Kodi NFO files, plus video database IDs from Kodi XML.</Description>

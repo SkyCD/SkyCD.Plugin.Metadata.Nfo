@@ -18,7 +18,7 @@ public sealed class ReleaseLayoutNfoTests
         var plugin = new NfoMetadataPlugin();
 
         Assert.True(plugin.IsSupported(input));
-        var result = await plugin.GatherAsync(MetadataTarget.Text(name), properties, input, CancellationToken.None);
+        var result = await plugin.GatherAsync(input, properties, CancellationToken.None);
 
         Assert.False(result.Skipped);
         var description = Assert.IsType<string>(properties[KnownPropertyKeys.Description]);
@@ -40,7 +40,7 @@ public sealed class ReleaseLayoutNfoTests
         var properties = new Dictionary<string, object>();
         var plugin = new NfoMetadataPlugin();
 
-        var result = await plugin.GatherAsync(MetadataTarget.Text(name), properties, input, CancellationToken.None);
+        var result = await plugin.GatherAsync(input, properties, CancellationToken.None);
 
         Assert.Equal(expected is null, result.Skipped);
         Assert.Equal(expected, properties.GetValueOrDefault(KnownPropertyKeys.Description));
