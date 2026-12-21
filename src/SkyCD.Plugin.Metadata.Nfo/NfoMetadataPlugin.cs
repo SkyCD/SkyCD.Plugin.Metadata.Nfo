@@ -1,10 +1,10 @@
 using SkyCD.Plugin.Metadata.Nfo.Parsing;
-using SkyCD.SDK.Capabilities.Media;
-using SkyCD.SDK.Capabilities.Media.Exceptions;
+using SkyCD.SDK.Scanning.Metadata.Gathering;
+using SkyCD.SDK.Scanning.Metadata.Gathering.Exceptions;
 
 namespace SkyCD.Plugin.Metadata.Nfo;
 
-public sealed class NfoMetadataPlugin : IMetadataGatherer
+public sealed class NfoMetadataPlugin : IMetadataGathererCapability
 {
     public string SourceId => "nfo-sidecar";
     public string DisplayName => "NFO Sidecar Metadata";

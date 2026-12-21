@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using SkyCD.SDK.Properties;
+using SkyCD.SDK.Database.Catalog.Properties;
 
 namespace SkyCD.Plugin.Metadata.Nfo.Parsing;
 
